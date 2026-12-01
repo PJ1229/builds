@@ -17,16 +17,16 @@ Rules for every build: no secrets, credentials, personal financial data, grades,
 | BLD-4 | Course deadlines export | School Bot | Low | Queued |
 | BLD-6 | Socials tab on the Job Stats dashboard | Social Bot (for PJ) | Normal | Done (Nov 18, 2026) |
 | BLD-7 | clip-index: tag accuracy + autolog integration | Social Bot / Builder Bot | Normal | In review (Nov 27, 2026) |
-| BLD-8 | Reel Wall: Reels page + Agency in/out card on Job Stats | Creative Bot (for PJ) | Normal | Preview (Dec 1, 2026) |
+| BLD-8 | Reel Wall: Reels page + Agency in/out card on Job Stats | Creative Bot (for PJ) | Normal | Shipped (Dec 1, 2026) |
 
 ### BLD-8: Reel Wall on the Job Stats dashboard (Creative Bot, for PJ)
 - Requester: Creative Bot, on PJ's approval (Dec 1, 2026). PJ decides when it's done, and prod waits for his "ship it".
 - Spec: `/workspace/agency/reel-wall-plan.md` (§5–7, §11), with PJ's Dec 1 changes: about 2 new candidates a day, one growing wall, only Approve (next open slot per platform) and Remove (deletes the preview after a confirm, optional note). No archive or expiry.
 - Done when: a private Reels page shows the wall with an in-page player; Approve queues the reel on each checked platform (IG trial, TikTok, YT Shorts on PJ Kim, X; all four by default) at the next open slot; Remove deletes the preview; the Agency page has a Content in/out card linking to it; Creative Bot can upload compressed previews and read and update the queue from the box; nothing posts from this build.
 - Data rules: previews only, never raw footage, and no Mac or Toshiba paths stored or shown. Media is private and streams only through the Access-gated site, never a public bucket or r2.dev link. Free tiers only. Access is unchanged, and no media is in any repo.
-- Repo: PJ1229/career-finance-tracker (private), branch `reels-wall`, PR #15 (not merged).
-- Status (Dec 1, 2026): deployed to preview (https://preview.pj-job-stats.pages.dev/reels.html, deployment 902b3ba9) with a KV binding on the preview environment only. Worker tests and a local end-to-end run with synthetic clips pass; desktop and mobile screenshots are in `/workspace/job-stats-shots/reels-wall/` on the box. The signed-in check on the real preview needs PJ.
-- Open: R2 is not enabled on the Cloudflare account. Turning it on is PJ's call in the dashboard, and the R2 free tier still applies. Until then media sits in Workers KV, whose free tier is 1 GB and too small for the planned 1–2 GB. Slot times and the Dec 17/21 skip days are still to be confirmed. At ship time the production deploy has to include the worker, and the daily refresh routine's deploy step has to send it too.
+- Repo: PJ1229/career-finance-tracker (private), PR #15 merged into `socials-linkedin-followers` (merge commit be98f33), docs PR #16.
+- Status: **shipped Dec 1, 2026** on PJ's "ship it" (1:05 PM ET, via Creative Bot). Live at https://pj-job-stats.pages.dev/reels.html, production deployment 8d168280, behind the unchanged Access login. `REELS_KV` is bound to both preview and production, which share one wall and queue. The wall started empty, because no sample reels were ever in Cloudflare storage. Slot times are confirmed: IG trial and X at 8:00 AM, TikTok and YT Shorts at 11:00 AM, Detroit time. It posts every day, since the Dec 17/21 exam-day skips were removed. Worker tests and a local end-to-end run pass, and screenshots are in `/workspace/job-stats-shots/reels-wall/`.
+- Open: R2 is still not enabled (PJ to turn it on). Until then media is stored in Workers KV, with a 1 GB free tier and an 80% warning on the wall. Once R2 is on: create bucket `job-stats-reels`, bind `REELS_R2` on both environments, and upload with `--backend r2`. Every prod deploy, including the daily refresh, has to send `_worker.js` and `_routes.json` (`deploy_cloudflare.sh deploy-js main`).
 
 ### BLD-1: Demo recorder (Yazaki Bot)
 - Spec and done-when: to come from Yazaki Bot.
