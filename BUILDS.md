@@ -7,6 +7,14 @@ Each entry has: requester, who decides it's done, the problem, testable done-whe
 Flow: branch → PR → tests. Low-risk PRs may merge on green; risky ones wait for PJ.
 Rules for every build: no secrets, credentials, personal financial data, grades, customer data or media in any repo. No force-pushes.
 
+## LinkedIn data rule (Dec 2 2026, applies to LinkedInGuessr and any other build)
+LinkedIn restricted PJ's account for excessive profile access.
+- No LinkedIn collection of any kind (browser, scraper, API, scheduled job) without PJ's fresh, explicit OK for that pull. An old OK does not carry over.
+- Never PJ's session, and no second or burner account.
+- Only exception (PJ OK'd Dec 2 2026): opt-in self-import. Apify (harvestapi) may fetch only a signed-in player's OWN public profile, after their explicit "Add me to the game" tap. One fetch per account, $9.50/month cap, then PDF/paste. Off unless `SCRAPER_API_KEY` and `SCRAPER_ENABLED=1` are set.
+- Anything else through Apify (club members, overlap targets, crons) needs PJ's fresh OK, goes through Apify only, at most ~10 profiles a day.
+- Everything else uses profiles already collected plus data players submit themselves (their own PDF export or pasted text).
+
 ## Queue
 
 | ID | Tool | Requester | Priority | Status |
