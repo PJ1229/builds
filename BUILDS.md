@@ -16,7 +16,7 @@ Rules for every build: no secrets, credentials, personal financial data, grades,
 | BLD-3 | Subscription / recurring-charge watcher | Finance Bot | Low | Queued |
 | BLD-4 | Course deadlines export | School Bot | Low | Queued |
 | BLD-6 | Socials tab on the Job Stats dashboard | Social Bot (for PJ) | Normal | Done (Nov 18, 2026) |
-| BLD-7 | clip-index: tag accuracy + autolog integration | Social Bot / Builder Bot | Normal | In review (Nov 27, 2026) |
+| BLD-7 | clip-index: tag accuracy + autolog integration | Social Bot / Builder Bot | Normal | In review (Dec 4, 2026) |
 | BLD-8 | Reel Wall: Reels page + Agency in/out card on Job Stats | Creative Bot (for PJ) | Normal | Shipped (Dec 1, 2026) |
 
 ### BLD-8: Reel Wall on the Job Stats dashboard (Creative Bot, for PJ)
@@ -56,7 +56,14 @@ Rules for every build: no secrets, credentials, personal financial data, grades,
 When requests conflict, Grok Bot sets the order and athletics deadlines come first.
 
 ### BLD-5: um-autolog clip timeline (PJ1229/um-autolog)
-- Status (Nov 27, 2026): IHM (#47, #48), basketball/volleyball (#49), the unattended nightly `autolog auto` (#50) and `autolog clip-index` (#51) are merged. Nightly runs through Nov 27 have had no failures. Football and XC folders are flagged as unsupported.
+- Status (Dec 4, 2026): #52 is merged: `eval_accuracy` now has the `--wide-ocr`, `--track-subject` and `--contrast-ocr` flags. Held-out jersey eval on 21 labelled clips, top-1 / top-5:
+  - base: 0.143 / 0.238
+  - wide: 0.190 / 0.333
+  - track: 0.143 / 0.238
+  - track+wide: 0.190 / 0.286
+
+  The #35 tracking gain on the demo set doesn't carry over to held-out clips. #53 is merged: `autolog auto --clip-index`, opt-in. 406 tests pass. 19 of the 21 labelled eval clips now sit in `_TO_DELETE_review/` on the drive.
+- Earlier status (Nov 27, 2026): IHM (#47, #48), basketball/volleyball (#49), the unattended nightly `autolog auto` (#50) and `autolog clip-index` (#51) are merged. Nightly runs through Nov 27 have had no failures. Football and XC folders are flagged as unsupported.
 - Earlier status (Nov 13, 2026): soccer and basketball initial overlays and training are complete.
 - Ice hockey (`IHM`) support and sport-agnostic scene-aware clip descriptions (game action, locker room/team talk, fans, bench, scenic, details) merged in `PJ1229/um-autolog` PR #47 (`42d1268`). Uses Hockey-Vision for players, goalies, and refs, plus filename tags.
 - In progress: updating PR #46 (`comments.json` disk saving via `autolog serve-demo`) onto `main`, and wiring the HockeyAI 1280px puck detector on a new PR.
@@ -69,7 +76,8 @@ When requests conflict, Grok Bot sets the order and athletics deadlines come fir
 - Done when: the classifier fixes are merged and the affected folders are rescanned with `--force`, AutoLog results appear in `autolog.*` for every auto batch, and `clip-index query` can filter on them.
 - Data rules: scans of the footage drive are read-only, `personal/` is skipped, the index and thumbnails stay on the Mac, and no media goes in the repo.
 - Source: `PJ1229/clip-index`, checked out on PJ's Mac at `~/src/clip-index`. The older `~/Documents/clip-index-src` copy is iCloud-evicted and slow to use. The index lives at `~/Documents/clip-index/`.
-- Status (Nov 27, 2026): PR #2 (face, lighting and motion fixes; 24-clip read-only A/B: face 15 → 8, overcast 10 → 8, handheld 24 → 23) and PR #3 (`query --sport/--scene/--text` on `autolog.*`) are open for review. um-autolog PR #51 (`autolog clip-index`) is merged, and 40 clips (37 IHM, 3 SOW) now carry `autolog.*` in the live index. Backup: `index.jsonl.bak-20261127`. Incremental size/mtime rescans already work. Query takes about 0.2 s on 4,909 clips.
+- Status (Dec 4, 2026): clip-index PR #5 is merged: `scan` now reports indexed clips that are no longer under the root and keeps their records. PR #4, the `indoor` lighting label for arena, rink and gym footage, is open for review because it changes `social.*`. It is set from `autolog.sport` or folder names and relabels unchanged clips without decoding; a dry run would relabel 48 clips from `overcast`. PRs #2 and #3 are still open with no comments. On the um-autolog side, #53 is merged: `autolog auto --clip-index` is opt-in and the nightly command line hasn't changed yet. **The drive was reorganized overnight Dec 3–4.** 4,581 of 4,909 indexed paths no longer exist, and 3,291 of them are now under `_TO_DELETE_review/`, so the index is stale until a rescan. The `--force` rescan stays on hold until PJ confirms the new layout.
+- Earlier status (Nov 27, 2026): PR #2 (face, lighting and motion fixes; 24-clip read-only A/B: face 15 → 8, overcast 10 → 8, handheld 24 → 23) and PR #3 (`query --sport/--scene/--text` on `autolog.*`) are open for review. um-autolog PR #51 (`autolog clip-index`) is merged, and 40 clips (37 IHM, 3 SOW) now carry `autolog.*` in the live index. Backup: `index.jsonl.bak-20261127`. Incremental size/mtime rescans already work. Query takes about 0.2 s on 4,909 clips.
 - Next: after #2 merges, run a `--force` rescan of the athletics and insta360 folders (read-only, off-hours), then consider an `indoor` lighting label for arena footage.
 
 ### BLD-6: Socials tab on the Job Stats dashboard (Social Bot, for PJ)
